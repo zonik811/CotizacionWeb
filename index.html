@@ -3,290 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propuesta · Página Web Informativa · Altiora Tech</title>
-<meta name="description" content="Propuesta comercial de Altiora Tech para el diseño y desarrollo de una página web informativa en código puro: dominio, hosting y soporte incluidos.">
+<title>Propuesta para Corporación Novaterra · Altiora Tech</title>
+<meta name="description" content="Propuesta comercial de Altiora Tech para Corporación Novaterra: diseño y desarrollo de su página web informativa en código puro: dominio, hosting y soporte incluidos.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#0c111b; --ink-2:#1b2333; --muted:#5b6578; --line:rgba(12,17,27,.09);
-    --paper:#fafbfc; --card:#ffffff;
-    --accent:#0a7cff; --accent-soft:rgba(10,124,255,.1);
-    --radius:18px; --ease:cubic-bezier(.22,1,.36,1);
-    --display:"Inter Tight",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
-  img,svg{display:block}
-  a{color:inherit}
-  .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
-  h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.08}
-  h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;max-width:18ch}
-  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:inline-flex;align-items:center;gap:10px}
-  .eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor}
-  .lead{font-size:18px;color:var(--muted);max-width:58ch;margin-top:18px}
-  section{padding:120px 0}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-
-  /* Nav */
-  .nav{position:fixed;inset:16px 0 auto;z-index:50;pointer-events:none}
-  .nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 20px;border-radius:999px;
-    background:rgba(12,17,27,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-    border:1px solid rgba(255,255,255,.08);pointer-events:auto;transition:background .3s}
-  .nav.scrolled .wrap{background:rgba(12,17,27,.82)}
-  .brand{font-family:var(--display);font-weight:800;color:#fff;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
-  .brand-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--accent),#5fb0ff);display:grid;place-items:center}
-  .nav-links{display:flex;gap:4px}
-  .nav-links a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
-  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:12px 22px;
-    transition:transform .2s var(--ease),translate .35s var(--ease),background .2s,box-shadow .2s;border:0;cursor:pointer}
-  .btn:active{transform:scale(.97)}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 30px -8px rgba(10,124,255,.6)}
-  .btn-primary:hover{background:#2a8dff;transform:translateY(-1px)}
-  .btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.18)}
-  .btn-ghost:hover{background:rgba(255,255,255,.07)}
-  .btn svg{width:16px;height:16px}
-  .nav .btn{padding:9px 18px;font-size:14px}
-
-  /* Hero */
-  .hero{position:relative;background:var(--ink);color:#fff;padding:180px 0 120px;overflow:hidden;isolation:isolate}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-2;
-    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-    background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
-  .glow{position:absolute;z-index:-1;width:720px;height:720px;border-radius:50%;filter:blur(90px);opacity:.5;
-    background:radial-gradient(circle,rgba(10,124,255,.55),transparent 65%);top:-260px;right:-180px;animation:float 14s ease-in-out infinite alternate}
-  @keyframes float{to{transform:translate(-80px,60px) scale(1.08)}}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:end}
-  .hero .eyebrow{color:#7cbcff}
-  .hero h1{font-size:clamp(44px,7vw,88px);font-weight:800;letter-spacing:-.035em}
-  .hero h1 em{font-style:normal}
-  .hero .lead{color:rgba(255,255,255,.68)}
-  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.55)}
-  .meta b{display:block;color:#fff;font-weight:600;font-size:15px}
-
-  .price-card{position:relative;border-radius:24px;padding:32px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-  .price-card small{font-size:13px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
-  .price{font-family:var(--display);font-size:clamp(44px,5vw,60px);font-weight:800;letter-spacing:-.03em;margin:8px 0 4px}
-  .price .cur{font-size:18px;font-weight:600;color:rgba(255,255,255,.55);margin-left:6px;letter-spacing:0}
-  .price-note{color:rgba(255,255,255,.6);font-size:14px}
-  .price-list{list-style:none;margin-top:24px;display:grid;gap:12px}
-  .price-list li{display:flex;gap:12px;align-items:center;font-size:15px;color:rgba(255,255,255,.85)}
-  .check{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(10,124,255,.2);color:#7cbcff;display:grid;place-items:center}
-  .check svg{width:12px;height:12px}
-  .badge{position:absolute;top:-14px;right:24px;background:#fff;color:var(--ink);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-
-  /* Incluye */
-  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
-    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(12,17,27,.25);border-color:rgba(10,124,255,.25)}
-  .icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
-  .icon svg{width:22px;height:22px}
-  .card h3{font-size:19px;font-weight:700;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px}
-  .tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
-
-  /* Proceso */
-  .process{background:var(--card);border-block:1px solid var(--line)}
-  .head-row{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative;counter-reset:s}
-  .steps::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line)}
-  .steps .bar{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
-  .steps.in .bar{transform:scaleX(1)}
-  .step{position:relative;padding-right:28px}
-  .step .dot{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;
-    font-family:var(--display);font-weight:700;color:var(--accent);position:relative;z-index:1;margin-bottom:24px}
-  .step .when{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .step h3{font-size:20px;margin:6px 0 8px}
-  .step p{font-size:15px;color:var(--muted)}
-
-  .needs{margin-top:72px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;padding:40px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
-  .needs h3{font-size:26px}
-  .needs p{color:var(--muted);margin-top:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500}
-  .chip svg{width:16px;height:16px;color:var(--accent)}
-
-  /* Comparativa */
-  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
-  .vs-col{border-radius:24px;padding:36px;border:1px solid var(--line);background:var(--card)}
-  .vs-col.good{background:var(--ink);color:#fff;border-color:transparent;position:relative;overflow:hidden}
-  .vs-col.good::after{content:"";position:absolute;width:400px;height:400px;right:-160px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(10,124,255,.45),transparent 65%);filter:blur(40px)}
-  .vs-col h3{font-size:22px;display:flex;align-items:center;gap:10px}
-  .vs-col .sub{font-size:14px;color:var(--muted);margin-top:4px}
-  .vs-col.good .sub{color:rgba(255,255,255,.55)}
-  .meter{margin-top:28px}
-  .meter-label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
-  .meter-track{height:8px;border-radius:99px;background:rgba(12,17,27,.07);overflow:hidden}
-  .good .meter-track{background:rgba(255,255,255,.1)}
-  .meter-fill{height:100%;border-radius:99px;background:#c4cad6;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .3s}
-  .good .meter-fill{background:linear-gradient(90deg,var(--accent),#7cbcff)}
-  .in .meter-fill{transform:scaleX(var(--v))}
-  .vs-list{list-style:none;margin-top:28px;display:grid;gap:14px;position:relative;z-index:1}
-  .vs-list li{display:flex;gap:12px;font-size:15px}
-  .vs-list li svg{flex:none;width:20px;height:20px;margin-top:2px}
-  .bad-ico{color:#b4bccb}
-  .good-ico{color:#7cbcff}
-
-  .benefits{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:16px}
-  .benefit{padding:24px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-  .benefit .icon{margin-bottom:16px;width:38px;height:38px}
-  .benefit .icon svg{width:19px;height:19px}
-  .benefit h4{font-family:var(--display);font-size:16px;letter-spacing:-.01em;margin-bottom:6px}
-  .benefit p{font-size:14px;color:var(--muted);line-height:1.5}
-
-  /* Condiciones */
-  .terms{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
-  details{border-bottom:1px solid var(--line)}
-  details:first-child{border-top:1px solid var(--line)}
-  summary{list-style:none;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:600;font-size:17px}
-  summary::-webkit-details-marker{display:none}
-  summary .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
-  summary:hover .plus{background:var(--accent-soft)}
-  details[open] summary .plus{transform:rotate(45deg)}
-  details .ans{padding:0 48px 22px 0;color:var(--muted)}
-
-  /* CTA */
-  .cta{padding:0 0 120px}
-  .cta-box{position:relative;overflow:hidden;isolation:isolate;border-radius:32px;background:var(--ink);color:#fff;padding:80px 64px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
-  .cta-box::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 80% at 100% 100%,rgba(10,124,255,.45),transparent 70%)}
-  .cta-box h2{max-width:16ch}
-  .cta-box .lead{color:rgba(255,255,255,.65)}
-  .cta-actions{display:grid;gap:12px;justify-items:start}
-  .sign{font-size:14px;color:rgba(255,255,255,.55);margin-top:12px}
-  .sign b{color:#fff;font-weight:600}
-
-  footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-  /* ---------- Animaciones avanzadas ---------- */
-  /* Barra de progreso y nav que se oculta */
-  .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--accent),#7cbcff);transform-origin:left;transform:scaleX(0)}
-  .nav{transition:transform .45s var(--ease)}
-  .nav.hide{transform:translateY(-140%)}
-
-  /* Titular palabra a palabra */
-  .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em 0;margin:-.12em 0}
-  .hero h1 .w>span{display:inline-block;animation:word 1s var(--ease) both;animation-delay:calc(150ms + var(--d) * 70ms)}
-  .hero h1 em .w>span{background:linear-gradient(100deg,#fff -20%,#7cbcff 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  @keyframes word{from{transform:translateY(110%) rotate(5deg);opacity:0}}
-
-  /* Luz que sigue al cursor en el hero */
-  .cursor-glow{position:absolute;z-index:-1;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
-    background:radial-gradient(circle,rgba(124,188,255,.2),transparent 60%);pointer-events:none;opacity:0;transition:opacity .6s}
-  .hero:hover .cursor-glow{opacity:1}
-
-  /* Tarjeta de precio con inclinación 3D y brillo */
-  .tilt-wrap{perspective:1200px}
-  .price-card{transition:transform .6s var(--ease)}
-  .price-card.tilting{transition:transform .15s ease-out}
-  .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
-    background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 45%)}
-  .price-card:hover .glare{opacity:1}
-  .price .num{display:inline-block;font-variant-numeric:tabular-nums}
-  .badge{animation:pop .7s cubic-bezier(.34,1.56,.64,1) 1.1s both}
-  @keyframes pop{from{opacity:0;transform:scale(.6) translateY(6px)}}
-  .price-list li{animation:rise .7s var(--ease) both;animation-delay:calc(700ms + var(--k) * 80ms)}
-
-  /* Cinta infinita */
-  .marquee{padding:22px 0;border-bottom:1px solid var(--line);background:var(--card);overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-  .marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee-group{display:flex;gap:48px;padding-right:48px}
-  .marquee-group span{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:18px;color:var(--ink-2);white-space:nowrap}
-  .marquee-group svg{width:18px;height:18px;color:var(--accent)}
-  @keyframes marquee{to{transform:translateX(-50%)}}
-
-  /* Foco de luz en tarjetas + iconos */
-  .card,.benefit{position:relative;overflow:hidden}
-  .card::before,.benefit::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
-    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(10,124,255,.1),transparent 60%)}
-  .card:hover::before,.benefit:hover::before{opacity:1}
-  .benefit{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
-  .benefit:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(12,17,27,.25);border-color:rgba(10,124,255,.25)}
-  .icon{transition:transform .4s var(--ease),background .3s,color .3s}
-  .card:hover .icon,.benefit:hover .icon{transform:translateY(-2px) rotate(-8deg) scale(1.08);background:var(--accent);color:#fff}
-
-  /* Botones: flecha y efecto magnético */
-  .btn .arr{transition:transform .25s var(--ease)}
-  .btn:hover .arr{transform:translateX(4px)}
-
-  /* Línea del eyebrow que crece */
-  .js .eyebrow.reveal::before{transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .25s}
-  .js .eyebrow.reveal.in::before{transform:none}
-
-  /* Proceso: pasos y puntos que se encienden en secuencia */
-  .js .steps .step{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-  .steps.in .step{opacity:1;transform:none}
-  .steps .dot{transition:background .4s,color .4s,border-color .4s,box-shadow .4s}
-  .steps.in .dot{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
-  .steps.in .step:nth-child(2),.steps.in .step:nth-child(2) .dot{transition-delay:.2s}
-  .steps.in .step:nth-child(3),.steps.in .step:nth-child(3) .dot{transition-delay:.55s}
-  .steps.in .step:nth-child(4),.steps.in .step:nth-child(4) .dot{transition-delay:.9s}
-  .steps.in .step:nth-child(5),.steps.in .step:nth-child(5) .dot{transition-delay:1.25s}
-
-  /* Chips que aparecen uno a uno */
-  .js .needs .chip{opacity:0;transform:translateY(10px) scale(.94);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-  .needs.in .chip{opacity:1;transform:none}
-  .needs.in .chip:nth-child(1){transition-delay:.25s}
-  .needs.in .chip:nth-child(2){transition-delay:.33s}
-  .needs.in .chip:nth-child(3){transition-delay:.41s}
-  .needs.in .chip:nth-child(4){transition-delay:.49s}
-  .needs.in .chip:nth-child(5){transition-delay:.57s}
-
-  /* Acordeón y luces de fondo en movimiento */
-  details[open] .ans{animation:ans .5s var(--ease)}
-  @keyframes ans{from{opacity:0;transform:translateY(-8px)}}
-  .vs-col.good::after{animation:float 12s ease-in-out infinite alternate}
-  .cta-box::before{inset:-20%;animation:float 16s ease-in-out infinite alternate}
-
-  /* Reveal (solo si hay JS) */
-  .js .reveal{opacity:0;transform:translateY(24px);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
-  .js .reveal.in{opacity:1;transform:none;filter:none}
-  .hero .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
-  @keyframes rise{from{opacity:0;transform:translateY(28px)}}
-
-  @media (max-width:980px){
-    .hero-grid,.needs,.terms,.cta-box,.vs{grid-template-columns:1fr}
-    .grid-4{grid-template-columns:repeat(2,1fr)}
-    .benefits{grid-template-columns:repeat(2,1fr)}
-    .steps{grid-template-columns:repeat(2,1fr);row-gap:48px}
-    .steps::before,.steps .bar{display:none}
-    .nav-links{display:none}
-    .cta-box{padding:56px 32px}
-  }
-  @media (max-width:600px){
-    section{padding:88px 0}
-    .hero{padding:140px 0 88px}
-    .grid-4,.benefits,.steps{grid-template-columns:1fr}
-    .needs,.vs-col{padding:28px}
-    .nav .btn span{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    .js .reveal{opacity:1;transform:none;filter:none}
-    .meter-fill{transform:scaleX(var(--v))}
-    .steps .bar{transform:scaleX(1)}
-    .js .steps .step,.js .needs .chip{opacity:1;transform:none}
-    .cursor-glow{display:none}
-  }
-  @media print{
-    .nav,.glow,.hero-ctas,.cta-actions,.progress,.cursor-glow,.marquee{display:none}
-    .js .steps .step,.js .needs .chip{opacity:1;transform:none}
-    .js .reveal{opacity:1;transform:none;filter:none}
-    .meter-fill{transform:scaleX(var(--v))}
-    section{padding:48px 0}
-    .hero{padding:48px 0}
-    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -312,7 +35,28 @@
   <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
 </svg>
+
+<!-- SPLASH DE BIENVENIDA -->
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" data-cursor-glow>
+  <div class="s-glow" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="splash-inner">
+    <div class="s-logos" aria-hidden="true">
+      <span class="s-logo a">A</span><span class="s-x"></span><span class="s-logo n">N</span>
+    </div>
+    <p class="s-eyebrow">Bienvenidos · Propuesta exclusiva para</p>
+    <h2 class="s-title" id="splash-title" aria-label="Corporación Novaterra"><span class="w" aria-hidden="true"><span style="--d:0">Corporación</span></span> <em><span class="w" aria-hidden="true"><span style="--d:1">Novaterra</span></span></em></h2>
+    <p class="s-sub">Gracias por la oportunidad. Preparamos esta propuesta para llevar a Novaterra a internet con una página web propia, rápida y a su medida.</p>
+    <div class="s-actions">
+      <button class="btn btn-primary" id="splash-go" type="button">Ver la propuesta <svg class="arr"><use href="#i-arrow"/></svg></button>
+      <div class="s-bar" aria-hidden="true"><span></span></div>
+      <button class="s-skip" id="splash-skip" type="button">Saltar introducción</button>
+    </div>
+  </div>
+</div>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
@@ -322,6 +66,8 @@
       <a href="#incluye">Qué incluye</a>
       <a href="#proceso">Proceso</a>
       <a href="#ventajas">Ventajas</a>
+      <a href="por-que-elegirnos.html">Por qué elegirnos</a>
+      <a href="#pago">Pago</a>
       <a href="#condiciones">Condiciones</a>
     </nav>
     <a class="btn btn-primary" href="#contacto"><span>Aprobar propuesta</span><svg class="arr"><use href="#i-arrow"/></svg></a>
@@ -330,14 +76,14 @@
 
 <main id="top">
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-cursor-glow>
     <div class="glow" id="glow" aria-hidden="true"></div>
     <div class="cursor-glow" id="cglow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow rise" style="--i:0">Propuesta comercial · Página web informativa</p>
-        <h1 aria-label="Su negocio en línea en 3 días hábiles."><span class="w" aria-hidden="true"><span style="--d:0">Su</span></span> <span class="w" aria-hidden="true"><span style="--d:1">negocio</span></span> <span class="w" aria-hidden="true"><span style="--d:2">en</span></span> <span class="w" aria-hidden="true"><span style="--d:3">línea</span></span> <span class="w" aria-hidden="true"><span style="--d:4">en</span></span> <em><span class="w" aria-hidden="true"><span style="--d:5">3</span></span> <span class="w" aria-hidden="true"><span style="--d:6">días</span></span> <span class="w" aria-hidden="true"><span style="--d:7">hábiles.</span></span></em></h1>
-        <p class="lead rise" style="--i:2">Diseñamos y desarrollamos una página web a la medida de su marca: rápida, segura y pensada para que sus clientes lo contacten. Dominio, hosting y soporte incluidos en un solo pago.</p>
+        <p class="eyebrow rise" style="--i:0">Propuesta para Corporación Novaterra</p>
+        <h1 aria-label="Novaterra, en línea en 3 días hábiles."><span class="w" aria-hidden="true"><span style="--d:0">Novaterra,</span></span> <span class="w" aria-hidden="true"><span style="--d:2">en</span></span> <span class="w" aria-hidden="true"><span style="--d:3">línea</span></span> <span class="w" aria-hidden="true"><span style="--d:4">en</span></span> <em><span class="w" aria-hidden="true"><span style="--d:5">3</span></span> <span class="w" aria-hidden="true"><span style="--d:6">días</span></span> <span class="w" aria-hidden="true"><span style="--d:7">hábiles.</span></span></em></h1>
+        <p class="lead rise" style="--i:2">Diseñamos y desarrollamos la página web de Corporación Novaterra a la medida de su identidad: rápida, segura y pensada para que más personas conozcan su labor y se pongan en contacto. Dominio, hosting y soporte incluidos.</p>
         <div class="hero-ctas rise" style="--i:3">
           <a class="btn btn-primary" href="#contacto">Quiero empezar <svg class="arr"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-ghost" href="#incluye">Ver qué incluye</a>
@@ -345,6 +91,7 @@
         <div class="meta rise" style="--i:4">
           <div>Fecha<b>16 de diciembre de 2026</b></div>
           <div>Vigencia<b>30 días calendario</b></div>
+          <div>Preparada para<b>Corporación Novaterra</b></div>
           <div>Emitida por<b>Altiora Group S.A.S.</b></div>
         </div>
       </div>
@@ -355,13 +102,14 @@
         <span class="badge">Todo incluido</span>
         <small>Inversión total</small>
         <div class="price"><span class="num" data-to="550000">$550.000</span><span class="cur">COP</span></div>
-        <p class="price-note">Pago único inicial · sin mensualidades el primer año</p>
+        <p class="price-note">50% para iniciar · 50% con la web en línea<br>Sin mensualidades el primer año</p>
         <ul class="price-list">
           <li style="--k:0"><span class="check"><svg><use href="#i-check"/></svg></span>Página web a la medida</li>
           <li style="--k:1"><span class="check"><svg><use href="#i-check"/></svg></span>Dominio propio por 1 año</li>
           <li style="--k:2"><span class="check"><svg><use href="#i-check"/></svg></span>Hosting de alto rendimiento por 1 año</li>
           <li style="--k:3"><span class="check"><svg><use href="#i-check"/></svg></span>5 horas de soporte post-entrega</li>
           <li style="--k:4"><span class="check"><svg><use href="#i-check"/></svg></span>Entrega en 3 días hábiles</li>
+          <li style="--k:5"><span class="check"><svg><use href="#i-check"/></svg></span>Factura electrónica si la requiere</li>
         </ul>
       </aside>
       </div>
@@ -396,8 +144,8 @@
   <section id="incluye">
     <div class="wrap">
       <p class="eyebrow reveal">01 · Alcance</p>
-      <h2 class="reveal" style="--i:1">Todo lo que necesita para estar en internet, en un solo paquete.</h2>
-      <p class="lead reveal" style="--i:2">Sin costos ocultos ni proveedores por separado. Nosotros nos encargamos de la parte técnica para que usted se enfoque en su negocio.</p>
+      <h2 class="reveal" style="--i:1">Todo lo que Novaterra necesita para estar en internet.</h2>
+      <p class="lead reveal" style="--i:2">Sin costos ocultos ni proveedores por separado. Nosotros nos encargamos de la parte técnica para que su equipo se enfoque en lo que mejor sabe hacer.</p>
 
       <div class="grid-4">
         <article class="card reveal" style="--i:0">
@@ -444,8 +192,8 @@
         <div class="step">
           <div class="dot">1</div>
           <span class="when">Día 0</span>
-          <h3>Recibimos su material</h3>
-          <p>Aprobada la propuesta, nos envía logotipo, textos, fotos y datos de contacto.</p>
+          <h3>Aprobación y anticipo</h3>
+          <p>Novaterra aprueba la propuesta, realiza el anticipo del 50% y nos envía su material.</p>
         </div>
         <div class="step">
           <div class="dot">2</div>
@@ -463,7 +211,7 @@
           <div class="dot">4</div>
           <span class="when">Día 3</span>
           <h3>¡Publicado!</h3>
-          <p>Conectamos dominio y hosting. Su web queda en línea y empieza su bolsa de soporte.</p>
+          <p>Conectamos dominio y hosting. Con la web en línea se paga el 50% restante y empieza la bolsa de soporte.</p>
         </div>
       </div>
 
@@ -537,18 +285,87 @@
     </div>
   </section>
 
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section id="por-que" class="process">
+    <div class="wrap why">
+      <div class="why-head">
+        <p class="eyebrow reveal">04 · Por qué elegirnos</p>
+        <h2 class="reveal" style="--i:1">Un aliado digital, no solo un proveedor.</h2>
+        <p class="lead reveal" style="--i:2">La página web de Novaterra será su primera impresión ante aliados, clientes y nuevos contactos. Por eso la tratamos como un proyecto propio.</p>
+        <a class="link-more reveal" style="--i:3" href="por-que-elegirnos.html">Conozca todas las razones <svg class="arr"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="why-list">
+        <article class="why-item reveal"><span class="n">01</span><div><h3>Diseño hecho para Novaterra</h3><p>Nada de plantillas: cada sección se construye para comunicar su identidad y su propósito.</p></div></article>
+        <article class="why-item reveal" style="--i:1"><span class="n">02</span><div><h3>Comunicación directa</h3><p>Habla con el equipo que construye su sitio, por WhatsApp, sin intermediarios.</p></div></article>
+        <article class="why-item reveal" style="--i:2"><span class="n">03</span><div><h3>Precio y plazos claros</h3><p>Un valor cerrado, pago en dos partes y entrega en 3 días hábiles desde que tenemos el material.</p></div></article>
+        <article class="why-item reveal" style="--i:3"><span class="n">04</span><div><h3>Acompañamiento después de publicar</h3><p>5 horas de soporte incluidas y aviso oportuno antes de cada renovación.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMA DE PAGO -->
+  <section id="pago">
+    <div class="wrap">
+      <p class="eyebrow reveal">05 · Forma de pago</p>
+      <h2 class="reveal" style="--i:1">La mitad para empezar, la otra mitad con su web en línea.</h2>
+      <p class="lead reveal" style="--i:2">Novaterra paga el saldo solo cuando ve su página publicada y funcionando.</p>
+
+      <div class="pay">
+        <div class="pay-card reveal">
+          <span class="pay-pct">50%</span>
+          <div><small>Anticipo</small><b>$275.000 COP</b><p>Al aprobar la propuesta, para iniciar el proyecto.</p></div>
+        </div>
+        <div class="pay-line reveal" style="--i:1" aria-hidden="true"><span></span><svg class="arr"><use href="#i-arrow"/></svg></div>
+        <div class="pay-card dark reveal" style="--i:2">
+          <span class="pay-pct">50%</span>
+          <div><small>Saldo final</small><b>$275.000 COP</b><p>Al terminar, con la página en línea.</p></div>
+        </div>
+      </div>
+
+      <div class="pay-extra">
+        <div class="pay-box reveal">
+          <div class="icon"><svg><use href="#i-card"/></svg></div>
+          <div>
+            <h3>Todos los medios de pago</h3>
+            <p>Recibimos todos los medios de pago, entre ellos:</p>
+            <div class="chips">
+              <span class="chip"><svg><use href="#i-card"/></svg>Tarjeta de crédito</span>
+              <span class="chip"><svg><use href="#i-card"/></svg>Tarjeta débito</span>
+              <span class="chip"><svg><use href="#i-bolt"/></svg>Bold</span>
+            </div>
+          </div>
+        </div>
+        <div class="pay-box reveal" style="--i:1">
+          <div class="icon"><svg><use href="#i-receipt"/></svg></div>
+          <div>
+            <h3>Factura electrónica</h3>
+            <p>Si Novaterra la requiere para su contabilidad, emitimos factura electrónica.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CONDICIONES -->
   <section id="condiciones" class="process">
     <div class="wrap terms">
       <div>
-        <p class="eyebrow reveal">04 · Condiciones</p>
+        <p class="eyebrow reveal">06 · Condiciones</p>
         <h2 class="reveal" style="--i:1">Claro desde el principio.</h2>
         <p class="lead reveal" style="--i:2">Las respuestas a lo que nuestros clientes suelen preguntar antes de empezar.</p>
       </div>
       <div class="reveal" style="--i:1">
         <details open>
           <summary>¿Cómo se paga la inversión?<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="ans">La inversión total es de <b>$550.000 COP</b> en un único pago inicial. Incluye el desarrollo, el dominio y el hosting del primer año, y la bolsa de 5 horas de soporte.</p>
+          <p class="ans">La inversión total es de <b>$550.000 COP</b>, dividida en dos pagos: <b>50% ($275.000)</b> al aprobar la propuesta y <b>50% ($275.000)</b> al terminar, con la página en línea. Incluye el desarrollo, el dominio y el hosting del primer año, y la bolsa de 5 horas de soporte.</p>
+        </details>
+        <details>
+          <summary>¿Qué medios de pago reciben?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="ans">Recibimos todos los medios de pago, entre ellos tarjeta de crédito, tarjeta débito y Bold.</p>
+        </details>
+        <details>
+          <summary>¿Pueden emitir factura electrónica?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="ans">Sí. Si Novaterra la requiere, emitimos factura electrónica.</p>
         </details>
         <details>
           <summary>¿Cuándo empieza a contar el plazo de 3 días?<span class="plus" aria-hidden="true">+</span></summary>
@@ -576,11 +393,11 @@
       <div class="cta-box reveal">
         <div>
           <p class="eyebrow" style="color:#7cbcff">Siguiente paso</p>
-          <h2>¿Listo para tener su página web?</h2>
-          <p class="lead">Confírmenos su aprobación y coordinamos el inicio del proyecto y la recepción del material de su marca.</p>
+          <h2>¿Listos para llevar a Novaterra a internet?</h2>
+          <p class="lead">Confírmenos su aprobación y coordinamos el anticipo, el inicio del proyecto y la recepción del material de Novaterra.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="https://wa.me/573053976431?text=Hola%2C%20quiero%20aprobar%20la%20propuesta%20de%20p%C3%A1gina%20web%20informativa." target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Aprobar por WhatsApp</a>
+          <a class="btn btn-primary" href="https://wa.me/573053976431?text=Hola%2C%20escribo%20de%20Corporaci%C3%B3n%20Novaterra.%20Queremos%20aprobar%20la%20propuesta%20de%20p%C3%A1gina%20web." target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg>Aprobar por WhatsApp</a>
           <a class="btn btn-ghost" href="https://tech.altioragroup.com.co" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg>Conocer Altiora Tech</a>
           <p class="sign"><b>Equipo Altiora Tech</b><br>Altiora Group S.A.S. · Soluciones digitales<br>WhatsApp 305 397 6431 · tech.altioragroup.com.co</p>
         </div>
@@ -592,104 +409,10 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Altiora Group S.A.S. · <a href="https://tech.altioragroup.com.co" target="_blank" rel="noopener">tech.altioragroup.com.co</a></span>
-    <span>Cotización · Página web informativa · 16/12/2026</span>
+    <span>Propuesta para Corporación Novaterra · 16/12/2026</span>
   </div>
 </footer>
 
-<script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // Scroll: barra de progreso, nav que se oculta al bajar y parallax del brillo
-  const nav = document.getElementById('nav');
-  const progress = document.getElementById('progress');
-  const glow = document.getElementById('glow');
-  let lastY = scrollY, ticking = false;
-  function onScroll() {
-    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    nav.classList.toggle('scrolled', y > 40);
-    if (Math.abs(y - lastY) > 6) {
-      nav.classList.toggle('hide', y > lastY && y > 500 && !nav.matches(':focus-within'));
-      lastY = y;
-    }
-    if (!reduce && y < innerHeight * 1.2) glow.style.translate = `0 ${y * 0.3}px`;
-    ticking = false;
-  }
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  onScroll();
-
-  // Entradas al aparecer en pantalla (una sola vez)
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      el.classList.add('in');
-      io.unobserve(el);
-      // Al terminar, se quita "reveal" para que el hover use sus propias transiciones
-      const i = parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0;
-      setTimeout(() => el.classList.remove('reveal'), 900 + i * 80);
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Contador del precio
-  const num = document.querySelector('.price .num');
-  if (num && !reduce) {
-    const to = +num.dataset.to, fmt = n => '$' + n.toLocaleString('es-CO');
-    num.style.minWidth = num.offsetWidth + 'px';
-    num.textContent = fmt(0);
-    const dur = 1600, start = performance.now() + 600;
-    const tick = t => {
-      const p = Math.min(Math.max((t - start) / dur, 0), 1);
-      const eased = 1 - Math.pow(1 - p, 4);
-      num.textContent = fmt(Math.round(to * eased / 1000) * 1000);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  if (fine && !reduce) {
-    // Tarjeta de precio: inclinación 3D + brillo
-    const card = document.querySelector('.price-card');
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.classList.add('tilting');
-      card.style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg)`;
-      card.style.setProperty('--gx', x * 100 + '%');
-      card.style.setProperty('--gy', y * 100 + '%');
-    });
-    card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
-
-    // Luz que sigue al cursor en el hero (con suavizado)
-    const hero = document.querySelector('.hero'), cg = document.getElementById('cglow');
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const loop = () => {
-      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
-      cg.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
-    const setTarget = e => { const r = hero.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; };
-    hero.addEventListener('pointerenter', e => { setTarget(e); cx = tx; cy = ty; });
-    hero.addEventListener('pointermove', e => { setTarget(e); if (!raf) raf = requestAnimationFrame(loop); });
-
-    // Foco de luz que sigue al cursor dentro de las tarjetas
-    document.querySelectorAll('.card, .benefit').forEach(el => el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', e.clientX - r.left + 'px');
-      el.style.setProperty('--my', e.clientY - r.top + 'px');
-    }));
-
-    // Botones magnéticos
-    document.querySelectorAll('.btn').forEach(b => {
-      b.addEventListener('pointermove', e => {
-        const r = b.getBoundingClientRect();
-        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.2}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
-    });
-  }
-</script>
+<script src="app.js"></script>
 </body>
 </html>
